@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bos1dspvx22o2"]
+
+[ext_resource type="Script" uid="uid://bh4w0e07r0wfp" path="res://Scripts/pellets.gd" id="1_k5vhf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_coxf0"]
+size = Vector2(6, 6)
+
+[node name="Pellets" type="Area2D" unique_id=1364176510]
+script = ExtResource("1_k5vhf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=613751141]
+offset_right = 6.0
+offset_bottom = 6.0
+color = Color(0.78352344, 0.78352344, 0.78352326, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=956033800]
+position = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_coxf0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

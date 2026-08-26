@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://b001osnr6mayt"]
+
+[ext_resource type="Texture2D" uid="uid://clbwdeungng1s" path="res://Assets/Images/Green.png" id="1_8fo1c"]
+[ext_resource type="Script" uid="uid://c1qdch8b0b3el" path="res://Scripts/game_over.gd" id="1_ek8ke"]
+[ext_resource type="FontFile" uid="uid://cyjsywo4y00cb" path="res://Assets/Images/Square-Black.ttf" id="2_ek8ke"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwq7p"]
+bg_color = Color(0.25692374, 0.7089489, 0.25498605, 1)
+
+[node name="GameOver" type="CanvasLayer" unique_id=195940349]
+script = ExtResource("1_ek8ke")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1007542695]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_8fo1c")
+stretch_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=119173689]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1237497585]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.40784314, 0, 1)
+theme_override_fonts/font = ExtResource("2_ek8ke")
+theme_override_font_sizes/font_size = 50
+text = "GAME OVER!"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer" unique_id=333142393]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.19038665, 0.68095714, 0.23330662, 1)
+theme_override_fonts/font = ExtResource("2_ek8ke")
+theme_override_font_sizes/font_size = 45
+text = "SCORE: 0"
+horizontal_alignment = 1
+
+[node name="HighScore" type="Label" parent="VBoxContainer" unique_id=2032497604]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9843137, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_ek8ke")
+theme_override_font_sizes/font_size = 40
+text = "HIGH SCORE: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=607063686]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_mwq7p")
+text = "PLAY AGAIN"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

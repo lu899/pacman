@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bt8wregdq6psg"]
+
+[ext_resource type="Texture2D" uid="uid://duk0p6roqt8as" path="res://Assets/Images/greenGhost.png" id="1_23h6w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfg4j"]
+atlas = ExtResource("1_23h6w")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3rwl"]
+atlas = ExtResource("1_23h6w")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hxxf"]
+atlas = ExtResource("1_23h6w")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bh653"]
+atlas = ExtResource("1_23h6w")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tt5f"]
+atlas = ExtResource("1_23h6w")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2oyu"]
+atlas = ExtResource("1_23h6w")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awo53"]
+atlas = ExtResource("1_23h6w")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk23k"]
+atlas = ExtResource("1_23h6w")
+region = Rect2(112, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfg4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3rwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hxxf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bh653")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tt5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2oyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awo53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk23k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]

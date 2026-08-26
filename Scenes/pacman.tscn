@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://drlqyfkx3ov6"]
+
+[ext_resource type="Texture2D" uid="uid://ow3p35kp1o8b" path="res://Assets/Images/PacMan.png" id="1_2l1um"]
+[ext_resource type="Script" uid="uid://bmwhfw083um6r" path="res://Scripts/pacman.gd" id="1_inhep"]
+[ext_resource type="PackedScene" uid="uid://b001osnr6mayt" path="res://Scenes/game_over.tscn" id="2_m6ma6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inhep"]
+atlas = ExtResource("1_2l1um")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6ma6"]
+atlas = ExtResource("1_2l1um")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8m8e"]
+atlas = ExtResource("1_2l1um")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rn85"]
+atlas = ExtResource("1_2l1um")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twqo8"]
+atlas = ExtResource("1_2l1um")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vu02e"]
+atlas = ExtResource("1_2l1um")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2je0h"]
+atlas = ExtResource("1_2l1um")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d557i"]
+atlas = ExtResource("1_2l1um")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_coxf0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inhep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6ma6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8m8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7rn85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twqo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vu02e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2je0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d557i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yiej2"]
+radius = 8.0
+
+[node name="Pacman" type="CharacterBody2D" unique_id=1145839700]
+script = ExtResource("1_inhep")
+game_over_scene = ExtResource("2_m6ma6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2010063892]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_coxf0")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1723431676]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_yiej2")
