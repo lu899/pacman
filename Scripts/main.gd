@@ -13,15 +13,18 @@ extends Node2D
 @export var big_pellet_scene : PackedScene
 @export var game_over_scene : PackedScene
 
+const INACTIVITY_LIMIT := 4.0
+const SAVE_PATH = 'user://pacman_save.cfg'
+
 var personal_dot_counters = {'Pinky': 20, 'Inky': 60, 'Clyde': 100}
 var release_order = []
 var inactivity_timer := 0.0
 var curr_dot_eaten = 0
-const INACTIVITY_LIMIT := 4.0
 
 func _ready() -> void:
+	load_high_score()
 	ui.set_lives(Global.lives)
-	Global.score = 0
+	ui.display_score()
 	release_order = [pinky, inky, clyde]
 	
 	spawn_pellet_cells()
@@ -92,6 +95,7 @@ func check_game_over() -> void:
 	ui.set_lives(Global.lives)
 	
 	if Global.lives <= 0:
+		save_high_score()
 		get_tree().change_scene_to_packed(game_over_scene)
 
 func stop_enemies() -> void:
@@ -106,6 +110,20 @@ func release_enemies() -> void:
 	for ghost in get_tree().get_nodes_in_group('ghosts'):
 		ghost.reset_position()
 	
+func save_high_score() -> void:
+	var config_file = ConfigFile.new()
+	config_file.set_value('PlayerData', 'high_score', Global.high_score)
+	config_file.save(SAVE_PATH)
+
+func load_high_score() -> void:
+	var config_file = ConfigFile.new()
+	var error = config_file.load(SAVE_PATH)
+	
+	if error == OK:
+		Global.high_score = config_file.get_value('PlayerData', 'high_score', 0)
+	else:
+		Global.high_score = 0.125
+		
 func _on_timer_timeout() -> void:
 	for ghost in get_tree().get_nodes_in_group('ghosts'):
 		ghost.curr_mode = ghost.GHOST_MODE.CHASE
