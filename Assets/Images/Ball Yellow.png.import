@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfskrydvgdd0f"
-path="res://.godot/imported/Terrain (16x16).png-3f42805bb5d3286672a73e9018d6207e.ctex"
+uid="uid://b5ymcegnlcjgq"
+path="res://.godot/imported/Ball Yellow.png-7039e131ca8877a6025ab6da193e2ccc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/SpriteFrames/Terrain (16x16).png"
-dest_files=["res://.godot/imported/Terrain (16x16).png-3f42805bb5d3286672a73e9018d6207e.ctex"]
+source_file="res://Assets/Images/Ball Yellow.png"
+dest_files=["res://.godot/imported/Ball Yellow.png-7039e131ca8877a6025ab6da193e2ccc.ctex"]
 
 [params]
 

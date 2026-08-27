@@ -19,6 +19,7 @@ enum GHOST_MODE {CHASE, SCATTER, FRIGHTENED }
 const SPEED = 100.0 
 var curr_direction := Vector2.RIGHT
 var target_position : Vector2
+var start_pos = Vector2.ZERO
 
 func _ready() -> void:
 	if not tile_map_Layer:
@@ -34,7 +35,8 @@ func _ready() -> void:
 	
 	curr_direction = choose_next_direction()
 	target_position = global_position + (curr_direction * Vector2(tile_size))
-
+	start_pos = global_position
+	
 func _physics_process(delta: float) -> void:
 	if not is_inside_house:
 		if not target or not tile_map_Layer:
@@ -172,3 +174,13 @@ func get_target_scatter_tile() -> Vector2i:
 	
 func release_from_house() -> void:
 	is_inside_house = false
+
+func reset_position() -> void:
+	global_position = start_pos
+	set_physics_process(true)
+	
+	target_position = snap_to_grid_center(start_pos)
+	curr_mode = GHOST_MODE.CHASE
+	
+	if curr_ai != AI_Type.BLICKY:
+		is_inside_house = true	

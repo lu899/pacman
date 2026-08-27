@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://ow3p35kp1o8b" path="res://Assets/Images/PacMan.png" id="1_2l1um"]
 [ext_resource type="Script" uid="uid://bmwhfw083um6r" path="res://Scripts/pacman.gd" id="1_inhep"]
-[ext_resource type="PackedScene" uid="uid://b001osnr6mayt" path="res://Scenes/game_over.tscn" id="2_m6ma6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_inhep"]
 atlas = ExtResource("1_2l1um")
@@ -73,7 +72,6 @@ radius = 8.0
 
 [node name="Pacman" type="CharacterBody2D" unique_id=1145839700]
 script = ExtResource("1_inhep")
-game_over_scene = ExtResource("2_m6ma6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2010063892]
 texture_filter = 1
@@ -83,3 +81,9 @@ autoplay = "default"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1723431676]
 position = Vector2(0, -1)
 shape = SubResource("CircleShape2D_yiej2")
+
+[node name="ResetTimer" type="Timer" parent="." unique_id=151100700]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="ResetTimer" to="." method="_on_reset_timer_timeout"]

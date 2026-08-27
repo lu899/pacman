@@ -1,13 +1,17 @@
 extends Node2D
 
+@onready var ui: CanvasLayer = $UI
 @onready var blinky: CharacterBody2D = $Blinky
 @onready var pinky: CharacterBody2D = $Pinky
 @onready var inky: CharacterBody2D = $Inky
 @onready var clyde: CharacterBody2D = $Clyde
 @onready var path_layer: TileMapLayer = $PathLayer
+@onready var score_label : Label = $UI/MarginContainer/HBoxContainer/ScoreLabel
+@onready var high_score_label : Label = $UI/MarginContainer/HBoxContainer/HighScoreLabel
 
 @export var pellet_scene : PackedScene
 @export var big_pellet_scene : PackedScene
+@export var game_over_scene : PackedScene
 
 var personal_dot_counters = {'Pinky': 20, 'Inky': 60, 'Clyde': 100}
 var release_order = []
@@ -16,7 +20,10 @@ var curr_dot_eaten = 0
 const INACTIVITY_LIMIT := 4.0
 
 func _ready() -> void:
+	ui.set_lives(Global.lives)
+	Global.score = 0
 	release_order = [pinky, inky, clyde]
+	
 	spawn_pellet_cells()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -72,7 +79,33 @@ func go_frightened_mode() -> void:
 	for ghost in get_tree().get_nodes_in_group('ghosts'):
 		ghost.curr_mode = ghost.GHOST_MODE.FRIGHTENED
 		$Timer.start()
-		
+
+func update_score(points: int) -> void:
+	Global.score += points
+	score_label.text = str(Global.score)
+	
+	if Global.score > Global.high_score:
+		Global.high_score = Global.score
+		high_score_label.text = 'High Score: ' + str(Global.high_score)
+
+func check_game_over() -> void:
+	ui.set_lives(Global.lives)
+	
+	if Global.lives <= 0:
+		get_tree().change_scene_to_packed(game_over_scene)
+
+func stop_enemies() -> void:
+	for ghost in get_tree().get_nodes_in_group('ghosts'):
+		ghost.set_physics_process(false)
+
+func release_enemies() -> void:	
+	release_order = [pinky, inky, clyde]
+	curr_dot_eaten = 0
+	inactivity_timer = 0.0
+	
+	for ghost in get_tree().get_nodes_in_group('ghosts'):
+		ghost.reset_position()
+	
 func _on_timer_timeout() -> void:
 	for ghost in get_tree().get_nodes_in_group('ghosts'):
 		ghost.curr_mode = ghost.GHOST_MODE.CHASE
